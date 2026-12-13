@@ -7,6 +7,12 @@ A desktop voice assistant that you talk to. It combines two projects:
 
 You speak, the agent answers in a natural voice, and it can act on your computer for you. For example, you can say "open Notepad", "remind me at 5 to call Sam" or "what is my system status?", and it does it.
 
+<p align="center">
+  <img src="docs/hud.png" alt="JARVIZ HUD: system gauges on the left, the animated core in the middle, the conversation log and command box on the right" width="900">
+</p>
+ 
+<p align="center"><em>The HUD while the assistant is speaking: live system gauges (left), the animated core and state (centre), the conversation log and command box (right), and the dock with Setup, Controls, Look, Plugins, Memory and Screen (bottom).</em></p>
+
 > **Status:** personal project. The automated tests pass, but it has **not** been run end to end against a live LiveKit server, a live Gemini session or Windows. Expect to fix a few things on first use. See [Known limits](#known-limits).
 
 ---
