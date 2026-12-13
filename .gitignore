@@ -1,0 +1,39 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Runtime state written by the app
+logs/
+config/api_keys.json.tmp
+config/api_keys.json.broken-*
+memory/long_term.json
+memory/routines.json
+memory/tasks/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Coding-agent local state
+.claude/settings.local.json
+.claude/worktrees/
+.playwright-mcp/
+.codex/config.local.toml
+.cursor/chat/
+.cursor/rules/*.local.mdc
+
+# Mark-LVIII settings and keys (written by the app) — never commit
+config/api_keys.json
+.venv*/
+cloud_state/

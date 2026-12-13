@@ -1,0 +1,106 @@
+[project]
+name = "jarviz-hud"
+version = "1.0.0"
+description = "Mark-LVIII's HUD on top of jarviz's LiveKit voice agent"
+requires-python = ">=3.10, <3.15"
+
+# The base install is the *agent worker* only — what the Dockerfile and a
+# LiveKit Cloud deployment need. The desktop HUD is the `hud` extra:
+#
+#     uv sync --extra hud
+#
+# (livekit and livekit-api come with livekit-agents.)
+dependencies = [
+    "ddgs>=9.16.1",
+    "langchain-community>=0.4.2",
+    "livekit-agents[google,images,mcp]~=1.8",
+    "livekit-plugins-ai-coustics~=0.3",
+    "playwright>=1.48",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+hud = [
+    "PyQt6>=6.6,<7",
+    "sounddevice>=0.4,<1",
+    "numpy>=1.24,<3",
+    "psutil>=5.9,<8",
+    "pillow>=10,<13",
+    "requests>=2.31,<3",
+    "babel>=2.14,<3",
+    # Mark-LVIII's tools, memory and phone dashboard (run on this PC).
+    "google-genai>=2.8.0,<3",
+    "httpx>=0.27,<1",
+    "beautifulsoup4>=4.12,<5",
+    "yt-dlp",
+    "pyautogui",
+    "pyperclip",
+    "opencv-python>=4.8,<5",
+    "send2trash",
+    "python-pptx",
+    "pdfplumber",
+    "PyPDF2",
+    "python-docx",
+    "fastapi>=0.110,<1",
+    "uvicorn[standard]>=0.27,<1",
+    "cryptography>=42,<50",
+    "python-multipart>=0.0.9,<1",
+    "qrcode[pil]>=7,<9",
+    "google-api-python-client",
+    "google-auth-oauthlib",
+    "tinytuya",
+    "paho-mqtt",
+    "openpyxl",
+    "youtube-transcript-api",
+    "pygetwindow",
+    "sgp4",
+    "av>=12",
+    # Optional readouts / helpers: each is imported inside try/except, so the
+    # HUD runs without them and simply shows less.
+    "pynvml",
+    "mss>=9,<11",
+    # Windows-only (pip/uv skip these elsewhere).
+    "comtypes;  sys_platform == 'win32'",
+    "pycaw;     sys_platform == 'win32'",
+    "pywin32;   sys_platform == 'win32'",
+    "wmi;       sys_platform == 'win32'",
+    "pywinauto; sys_platform == 'win32'",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+]
+
+[tool.uv]
+# yarl 1.24.1 was published with only a cp310 wheel and no sdist, so it can't
+# install on Python 3.11+. Remove this once upstream uploads the remaining wheels.
+constraint-dependencies = ["yarl<1.24"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = [".", "agent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# Mark-LVIII's HUD is carried over as it was written; the style rules below are
+# for the code that is new here (agent/, voice/, main.py, tests/).
+extend-exclude = ["gui", "core", "memory", "actions", "config", "dashboard", "plugins", "ui.py", ".agents"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "A", "C4", "UP", "SIM", "RUF"]
+ignore = [
+    "E501", "RUF001", "RUF002", "RUF003",  # long lines; the HUD text uses ◈ ● — on purpose
+    "E402",    # main.py / tests put the project on sys.path before importing
+    "E702",    # "do X; pump()" one-liners in the GUI smoke test
+    "SIM105", "SIM115", "RUF005", "RUF012", "RUF059", "N818",  # style-only
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
